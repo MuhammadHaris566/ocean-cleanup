@@ -1,0 +1,6 @@
+{
+  "name": "Ocean Cleanup",
+  "description": "A colorful 2D cartoon underwater browser game where a yellow submarine collects floating plastic bottles while avoiding sea mines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

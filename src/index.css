@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0369a1;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.title-text-shadow {
+  text-shadow:
+    0 4px 0 #0c4a6e,
+    0 8px 20px rgba(7, 45, 72, 0.45);
+}
+
+.btn-ocean-start {
+  background: linear-gradient(180deg, #ffe066 0%, #fbbf24 55%, #f59e0b 100%);
+  color: #102a43;
+  box-shadow:
+    0 6px 0 #b45309,
+    0 14px 28px rgba(7, 45, 72, 0.38),
+    inset 0 2px 0 rgba(255, 255, 255, 0.75);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.btn-ocean-start:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #b45309,
+    0 18px 32px rgba(7, 45, 72, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+.btn-ocean-start:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #b45309,
+    0 6px 14px rgba(7, 45, 72, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.hud-surface {
+  background: rgba(7, 45, 72, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(224, 247, 255, 0.24);
+  box-shadow: 0 8px 24px rgba(4, 28, 48, 0.22);
+}
+
+.title-panel-surface {
+  background: rgba(6, 48, 78, 0.56);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  border: 1.5px solid rgba(186, 238, 255, 0.36);
+  box-shadow: 0 20px 48px rgba(4, 26, 46, 0.38);
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(224, 247, 255, 0.24) 0%, rgba(14, 116, 144, 0.42) 100%);
+  border: 1px solid rgba(186, 238, 255, 0.45);
+  box-shadow:
+    0 2px 0 rgba(5, 34, 58, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #f0f9ff;
+}
+
+@keyframes oceanFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oceanPanelPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-screen-fade {
+  animation: oceanFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-panel-pop {
+  animation: oceanPanelPop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-fade,
+  .animate-panel-pop {
+    animation: none;
+  }
+}
